@@ -1,0 +1,73 @@
+{
+  "task": "direction of next 10-minute log return of continuous CNY/RUB futures (CR series)",
+  "model": "LogisticRegression",
+  "horizon_minutes": 10,
+  "features": [
+    "r_1",
+    "r_lag_1",
+    "r_lag_2",
+    "r_lag_3",
+    "ret_30m",
+    "ret_1h",
+    "ret_4h",
+    "ret_1d",
+    "body_rel",
+    "range_rel",
+    "close_pos",
+    "vol_1h",
+    "vol_1d",
+    "vol_ratio",
+    "log_volume",
+    "volume_rel_1d",
+    "hour_sin",
+    "hour_cos",
+    "dow",
+    "is_morning",
+    "is_evening",
+    "is_weekend",
+    "first_candle",
+    "minutes_since_prev",
+    "carry_annual",
+    "carry_change_1d",
+    "zscore_1d",
+    "rsi_14",
+    "days_to_expiry",
+    "r_1_norm",
+    "body_norm",
+    "ret_30m_norm",
+    "ret_1h_norm",
+    "ret_1d_norm",
+    "r_1_x_evening",
+    "r_1_x_volume_rel"
+  ],
+  "hyperparameters": {
+    "C": 0.0031622776601683794,
+    "penalty": "l1"
+  },
+  "winsorize": false,
+  "train_period": [
+    "2022-09-16 09:20:00",
+    "2026-01-29 23:30:00"
+  ],
+  "test_period": [
+    "2026-01-30 08:50:00",
+    "2026-11-08 18:40:00"
+  ],
+  "signal_thresholds": {
+    "short_below": 0.4597173795072931,
+    "long_above": 0.5334083305594721
+  },
+  "cv_roc_auc": 0.5507749842085273,
+  "test_metrics": {
+    "ROC-AUC": 0.5580774200882592,
+    "AUC_w": 0.5333902333893462,
+    "Accuracy": 0.5402393954437641,
+    "LogLoss": 0.6880092381239588,
+    "Brier skill": 0.01016908882878953,
+    "в рынке, %": 43.81652306132793,
+    "hit rate, %": 57.29978285860263,
+    "gross, %": 38.75611788112591,
+    "комиссии, %": 113.60895608833748,
+    "net, %": -74.85283820721158
+  }
+}
