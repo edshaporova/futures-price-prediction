@@ -1,0 +1,20 @@
+"""Настройки приложения. Значения берутся из переменных окружения или файла .env."""
+from functools import lru_cache
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    database_url: str
+    jwt_secret: str = Field(min_length=32)
+    jwt_expire_minutes: int = Field(default=60, gt=0)
+    api_username: str
+    api_password: str
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
